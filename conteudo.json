@@ -21,7 +21,7 @@
    "A sua Matriz X",
    "Bloco 3",
    "#5E7D52",
-   "A primeira versão da sua matriz",
+   "O esboço da sua matriz",
    "A construção"
   ]
  ],
@@ -32,12 +32,11 @@
    "data": "29 de novembro de 2026",
    "miro": "",
    "titulo": "Desdobramento da estratégia <em>com Hoshin Kanri</em>",
-   "lede": "Os números da falta de alinhamento estratégico, a cadeia de desdobramento, a Matriz X e o lugar do OKR nela, a matriz de um caso em três momentos e a primeira versão da sua própria matriz.",
+   "lede": "Os números da falta de alinhamento estratégico, a cadeia de desdobramento, a Matriz X e o lugar do OKR nela, a matriz de um caso em três momentos e o esboço da sua própria matriz.",
    "capaz": [
     "Desdobrar um objetivo estratégico em objetivos anuais, projetos e indicadores, mantendo a ligação entre a estratégia e a entrega do projeto.",
     "Construir uma Matriz X que relacione objetivos de longo prazo, objetivos anuais, iniciativas, indicadores e responsáveis.",
-    "Diagnosticar, na matriz, projetos sem vínculo, objetivos descobertos e interfaces não pactuadas.",
-    "Montar a primeira versão da Matriz X da própria organização, aproveitando o OKR quando a organização já o usa."
+    "Diagnosticar, na matriz, projetos sem vínculo, objetivos descobertos e interfaces não pactuadas."
    ],
    "blocos": [
     {
@@ -141,7 +140,7 @@
          ]
         }
        ],
-       "slide": 12,
+       "slide": 16,
        "exemplo": "<p>“Projeto: novo portal de atendimento. Indicador: tempo de resposta. Objetivo do ano: não sei dizer.” A cadeia se interrompeu no terceiro elo.</p>",
        "pontos": [
         "Projeto sem vínculo: tem responsável, orçamento e cronograma, e nenhum objetivo anual depende dele. Na matriz, linha vazia no canto noroeste.",
@@ -242,7 +241,7 @@
          ]
         }
        ],
-       "slide": 22,
+       "slide": 27,
        "exemplo": "<p>“Reduzir o tempo médio do laudo de imagem de 52 para 36 horas até dezembro de 2027”, com círculo cheio no objetivo do laudo em 24 horas.</p>",
        "pontos": [
         "Laudo de imagem de 52 para 36 horas até dezembro de 2027.",
@@ -304,7 +303,7 @@
          ]
         }
        ],
-       "slide": 25,
+       "slide": 31,
        "exemplo": "<p>“Telerradiologia com laudistas remotos”: círculo cheio no objetivo do laudo em 36 horas e no indicador tempo médio do laudo de imagem.</p>",
        "pontos": [
         "Esforço ou resultado: “O que estará diferente, e como alguém de fora da equipe perceberia?”",
@@ -370,7 +369,7 @@
          ]
         }
        ],
-       "slide": 29,
+       "slide": 36,
        "exemplo": "<p>“Telerradiologia”: círculo cheio em André Falcão, vazado em Paula Menezes. Interface: Tecnologia, integração do sistema de imagens, até abril de 2027, aviso na reunião semanal.</p>",
        "pontos": [
         "Um responsável por iniciativa: telerradiologia com André Falcão.",
@@ -387,24 +386,24 @@
      "nome": "A sua Matriz X",
      "tom": "#5E7D52",
      "titulo": "A sua <em>Matriz X</em>",
-     "pergunta": "Como o seu portfólio ficaria numa única página?",
-     "constroi": "A primeira versão da sua Matriz X",
+     "pergunta": "Que contexto seu caberia numa única página?",
+     "constroi": "O esboço da sua Matriz X",
      "capaz": [
-      "Montar a primeira versão da Matriz X da sua organização ou da sua área.",
-      "Aplicar ao próprio portfólio as quatro perguntas de diagnóstico.",
+      "Escolher um contexto próprio: um projeto, um time, a organização ou o seu 2027.",
+      "Esboçar objetivos, iniciativas e indicadores desse contexto.",
       "Nomear a conversa que a matriz tornou inadiável."
      ],
      "itens": [
       {
        "t": "atividade",
        "id": "e1-a10",
-       "titulo": "A sua Matriz X, primeira versão",
-       "tempo": "30 min",
+       "titulo": "Individualmente: o esboço da sua Matriz X",
+       "tempo": "15 min",
        "passos": [
-        "Escrevam no alto a organização, ou a área, que a matriz representa.",
-        "Um ou dois <b>Objetivos de Longo Prazo</b> e os <b>Objetivos Anuais</b> que vocês conhecem.",
-        "Em <b>Iniciativas</b>, os projetos reais do seu portfólio. Marquem o canto noroeste: há linha vazia ou coluna vazia?",
-        "<b>Indicadores</b> e <b>Responsáveis</b> para as iniciativas que ficaram. Onde faltar informação, a pergunta para a diretoria."
+        "Em <b>Organização ou Área</b>, o contexto: o seu projeto, o seu time, a sua organização ou o seu 2027.",
+        "Um <b>Objetivo de Longo Prazo</b>, no sul: onde esse contexto quer chegar em três a cinco anos.",
+        "Dois ou três <b>Objetivos Anuais</b>, no oeste, cada um com número de partida, de chegada e prazo.",
+        "As <b>Iniciativas</b> e os <b>Indicadores</b> de cada objetivo. Os <b>Responsáveis</b> podem ficar em branco."
        ],
        "meta": [
         [
@@ -417,11 +416,11 @@
         ],
         [
          "Entrega",
-         "A primeira versão da sua matriz e uma pergunta para a diretoria"
+         "O esboço da sua matriz, que vai para casa com você"
         ],
         [
          "Tempo",
-         "30 min"
+         "15 min"
         ]
        ],
        "campos": [
@@ -429,36 +428,36 @@
          "k": "e1.a10.org",
          "rotulo": "A Organização ou a Área",
          "tipo": "texto",
-         "ph": "Use um nome genérico, se o dado for reservado"
+         "ph": "O contexto: o seu projeto, o seu time, a sua organização ou o seu 2027"
         },
         {
          "k": "e1.a10.lp",
          "rotulo": "Objetivos de Longo Prazo",
-         "dica": "Um ou dois. Quem usa OKR: o Objective.",
+         "dica": "Um, para daqui a três a cinco anos. Quem usa OKR: o Objective.",
          "linhas": 2
         },
         {
          "k": "e1.a10.an",
          "rotulo": "Objetivos Anuais",
-         "dica": "Quem usa OKR: os Key Results do ano.",
+         "dica": "Dois ou três, com número de partida, de chegada e prazo. Quem usa OKR: os Key Results do ano.",
          "linhas": 2
         },
         {
          "k": "e1.a10.in",
          "rotulo": "Iniciativas",
-         "dica": "Os projetos reais do seu portfólio.",
+         "dica": "Os projetos ou as ações de cada objetivo.",
          "linhas": 3
         },
         {
          "k": "e1.a10.id",
          "rotulo": "Indicadores",
-         "dica": "",
+         "dica": "Como saber, mês a mês, que está funcionando?",
          "linhas": 2
         },
         {
          "k": "e1.a10.rs",
          "rotulo": "Responsáveis",
-         "dica": "",
+         "dica": "Podem ficar em branco.",
          "linhas": 2
         },
         {
@@ -468,11 +467,12 @@
          "linhas": 2
         }
        ],
-       "slide": 33,
-       "exemplo": "<p>em Iniciativas, “Implantar o painel de projetos do PMO”, com ponto de interrogação no objetivo anual: “perguntar à diretoria”.</p>",
+       "slide": 46,
+       "exemplo": "<p>contexto, “o meu 2027”; longo prazo, “ser referência em gestão de portfólio até 2029”; no ano, “certificação PfMP até junho de 2027”.</p>",
        "pontos": [
-        "A linha ou a coluna vazia no canto noroeste é um achado: ela se torna a pergunta para a diretoria.",
-        "Quem não conhece os objetivos da organização escreve o que supõe e marca com ponto de interrogação."
+        "Qualquer contexto serve: o projeto, o time, a organização ou o próprio 2027, pessoal ou impessoal.",
+        "Quem não conhece um objetivo escreve o que supõe e marca com ponto de interrogação.",
+        "O A3 vai para casa: o esboço continua depois da oficina."
        ]
       },
       {
@@ -518,7 +518,7 @@
          "linhas": 2
         }
        ],
-       "slide": 34,
+       "slide": 47,
        "exemplo": "<p>“Peço quinze minutos à minha diretora para mostrar os três projetos que não encontrei em objetivo nenhum.”</p>"
       }
      ]
@@ -583,15 +583,11 @@
           [
            "d3",
            "Diagnosticar desvios e interfaces"
-          ],
-          [
-           "d4",
-           "Montar a primeira versão da sua matriz"
           ]
          ]
         }
        ],
-       "slide": 35
+       "slide": 48
       }
      ]
     }

@@ -242,7 +242,7 @@ if PROF:
     for enc in ENCONTROS:
         corpo += encontro_html(enc)
     os.makedirs(os.path.join(RAIZ, "professor"), exist_ok=True)
-    open(os.path.join(RAIZ, "professor", "Matriz-X-Recife_Workbook_Professor_v4.html"), "w", encoding="utf-8").write(
+    open(os.path.join(RAIZ, "professor", "Matriz-X-Recife_Workbook_Professor_v5.html"), "w", encoding="utf-8").write(
         pagina("Matriz X · Workbook · Versão do professor", corpo, "prof", fontes(True)))
     print("professor ok")
 else:
@@ -273,7 +273,7 @@ else:
             f'<li><span class="disco" style="--tom:#5E7D52">{icone("map-pin")}</span><div><b>O seu registro, bloco a bloco</b><p>Cada resposta é gravada na sua página assim que você escreve, e fica disponível depois da oficina.</p></div></li></ol></section>')
     idx += ('<section class="mapa-curso" data-mapa-curso><div class="mapa-curso__cab"><div><div class="eyebrow" style="--tom:#E5662C"><span>O CAMINHO DA MANHÃ</span><i></i></div>'
             '<h2><span data-ola-bloco hidden>Olá, <span data-ola></span>. </span>O seu <em>caminho</em></h2>'
-            '<p>Domingo, 29 de novembro de 2026, das 8h30 às 12h30, no RioMar Eventos. Três blocos, do método à primeira versão da sua Matriz X; cada parada do mapa abre o bloco no workbook a partir do dia da oficina.</p></div>'
+            '<p>Domingo, 29 de novembro de 2026, das 8h30 às 12h30, no RioMar Eventos. Três blocos, do método ao esboço da sua Matriz X; cada parada do mapa abre o bloco no workbook a partir do dia da oficina.</p></div>'
             f'<span class="rosa" aria-hidden="true">{icone("compass", "#C9A24D", 120, 1.1)}</span></div>' + caminho_html(0, True) +
             '<div class="cards3 cards3--claro"><div><b>Como usar</b><p>Abra o bloco do momento e registre as suas respostas à medida que cada atividade acontece. O papel continua a ser o instrumento do grupo; o workbook guarda a sua versão.</p></div>'
             '<div><b>Depois da oficina</b><p>A sua Matriz X e as respostas ficam na sua página, para a primeira conversa sobre a matriz na sua organização.</p></div>'
