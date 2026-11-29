@@ -7,9 +7,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 // opções escritas pela própria pessoa: "Objetivo anual 1" passa a mostrar o texto do objetivo
 function dyn(){document.querySelectorAll("select[data-dyn]").forEach(function(s){
  var k=s.getAttribute("data-dyn"),rot=s.getAttribute("data-dyn-rot");
- for(var i=1;i<s.options.length;i++){var t=v(k+"."+(i-1)+".0"),txt=t?i+" · "+t:rot+" "+i+", ainda em branco";if(s.options[i].textContent!==txt)s.options[i].textContent=txt}
+ for(var i=1;i<s.options.length;i++){var n=parseInt(s.options[i].value,10);if(!(n>=1))continue;var t=v(k+"."+(n-1)+".0"),txt=t?n+" · "+t:rot+" "+n+", ainda em branco";if(s.options[i].textContent!==txt)s.options[i].textContent=txt}
 })}
-document.addEventListener("input",function(e){if(e.target&&e.target.getAttribute&&/^e1\.a10\.ant\./.test(e.target.getAttribute("data-k")||""))dyn()});
+document.addEventListener("input",function(e){if(e.target&&e.target.getAttribute&&/^e1\.(a10\.ant|a6\.t)\.\d+\.0$/.test(e.target.getAttribute("data-k")||""))dyn()});
 dyn();setInterval(dyn,2500);
 
 function quebra(t,max,nl){var w=String(t).split(/\s+/),l=[],c="";
@@ -17,7 +17,7 @@ function quebra(t,max,nl){var w=String(t).split(/\s+/),l=[],c="";
  if(l.length>nl){l=l.slice(0,nl);l[nl-1]=l[nl-1].replace(/\s*\S{0,3}$/,"")+"…"}return l}
 function mi(s){return s&&s.length>1&&s.charAt(1)===s.charAt(1).toLowerCase()&&s.charAt(1)!==s.charAt(1).toUpperCase()?s.charAt(0).toLowerCase()+s.slice(1):s}
 function mes(s){return /^(Janeiro|Fevereiro|Março|Abril|Maio|Junho|Julho|Agosto|Setembro|Outubro|Novembro|Dezembro)\b/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s}
-function fim(a,b,pz,caso){var f=caso?mi:function(s){return s};return (a&&b?": de "+f(a)+" para "+f(b):"")+(pz?", até "+mes(pz):"")}
+function fim(a,b,pz,caso){var f=caso?mi:function(s){return s};var p=pz?(/^(até|em|no|na|ao|a partir)\b/i.test(pz)?", "+pz:", até "+mes(pz)):"";return (a&&b?": de "+f(a)+" para "+f(b):"")+p}
 
 // ---------------------------------------------------------------- dados
 var LPK=["1 · Primeira escolha em imagem, 15% do mercado","2 · Todo laudo em até 24 horas","3 · Dobrar a receita com empresas"];
@@ -25,11 +25,12 @@ var LPG=["Ser a primeira escolha em imagem no Nordeste, com 15% do mercado, até
  "Entregar todo laudo de imagem em até 24 horas, até 2029","Dobrar a receita com empresas clientes até 2029"];
 function grupo(){
  var d={titulo:"A Matriz X do grupo",sub:"Rede Arvena de Diagnósticos, caso fictício",tom:"#2F6B6F",lp:LPG.slice(),an:[],sw:[],ini:[],nw:[],nw2:[],rgl:{},fora:v("e1.a7.fora"),ind:[],ne:[],resp:[],rg:{},itf:[]},chaves=[];
+ var pos={};
  for(var r=0;r<4;r++){var b="e1.a6.t."+r+".",o=v(b+0);if(!o)continue;
-  d.an.push(o+fim(v(b+1),v(b+2),v(b+3),1));chaves.push(o);
+  pos[r+1]=d.an.length;d.an.push(o+(/\d/.test(o)?fim("","",v(b+3)):fim(v(b+1),v(b+2),v(b+3))));chaves.push(o);
   var li=LPK.indexOf(v(b+4)),lg=v(b+5);d.sw.push(li>=0&&lg!=="Sem ligação"?{l:li,m:lg.indexOf("vazado")>=0?"v":"c"}:null)}
  for(r=0;r<6;r++){b="e1.a7.t."+r+".";var p=v(b+0);if(!p)continue;
-  d.ini.push(p);d.nw.push(chaves.indexOf(v(b+1)));d.nw2.push(chaves.indexOf(v(b+2)));
+  d.ini.push(p);var n1=parseInt(v(b+1),10),n2=parseInt(v(b+2),10);d.nw.push(n1&&pos[n1]!==undefined?pos[n1]:-1);d.nw2.push(n2&&pos[n2]!==undefined?pos[n2]:-1);
   var ind=v(b+3);if(ind){var rot=ind+(v(b+4)==="Esforço"?" · esforço":""),di=d.ind.indexOf(rot);if(di<0){d.ind.push(rot);di=d.ind.length-1}d.ne.push(di)}else d.ne.push(-1)}
  for(r=0;r<6;r++){b="e1.a8.rt."+r+".";var pr=v(b+0).split(" ")[0];if(!pr)continue;
   var ri=-1;d.ini.forEach(function(x,i){if(x.split(" ")[0]===pr)ri=i});if(ri<0)continue;

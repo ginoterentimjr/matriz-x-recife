@@ -6,15 +6,20 @@ function v(k){var el=document.querySelector('[data-k="'+k+'"]');return el?el.val
 function linhas(k,n,c){var o=[];for(var r=0;r<n;r++){var l=[];for(var j=0;j<c;j++)l.push(v(k+"."+r+"."+j));if(l.join(""))o.push({n:r+1,c:l})}return o}
 
 var LP1="1 · Primeira escolha em imagem, 15% do mercado",LP2="2 · Todo laudo em até 24 horas",LP3="3 · Dobrar a receita com empresas";
-var OBJ={
- "Reduzir o tempo médio do laudo de imagem":{p:"52 horas",ch:["36 horas"],c29:["24 horas"],lp:[LP2],ini:["P2"],conselho:1},
- "Ampliar a participação de mercado":{p:"9% do mercado",ch:["10% do mercado","11% do mercado"],c29:["15% do mercado"],lp:[LP1],ini:["P3","P4"]},
- "Abrir uma unidade nova":{p:"14 unidades",ch:["15 unidades"],c29:[],lp:[LP1],ini:["P3","P4"]},
- "Ampliar o agendamento on-line":{p:"12% on-line",ch:["30% on-line","40% on-line","50% on-line"],c29:[],lp:[LP1],ini:["P1"]},
- "Reduzir as reclamações sobre agendamento":{p:"38% das reclamações",ch:["20% das reclamações"],c29:[],lp:[LP1],ini:["P1"]},
- "Ampliar os contratos corporativos":{p:"41 contratos",ch:["55 contratos"],c29:["90 contratos"],lp:[LP3],ini:["P5"],conselho:1},
- "Reduzir a taxa de recoleta de amostras":{p:"4,1% de recoleta",ch:["3% de recoleta","2% de recoleta"],c29:[],lp:[],ini:["P8","P6"]}
-};
+// os objetivos anuais são escritos pelo grupo: o tema de cada um se reconhece pelas palavras, e os números pelos fatos de 2027
+function sem(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function nums(s){return ((s||"").match(/\d+(?:[.,]\d+)?/g)||[]).map(function(x){return parseFloat(x.replace(",","."))})}
+var TEMA={
+ laudo:{re:/laudo/,p:[52],ch:[36],c29:[24],lp:[LP2],ini:["P2"],conselho:1},
+ contratos:{re:/contrat|corporativ|empresa/,p:[41],ch:[55],c29:[90],lp:[LP3],ini:["P5"],conselho:1},
+ recoleta:{re:/recolet|amostra|laborat/,p:[4.1],ch:[],c29:[],lp:[],ini:["P8","P6"]},
+ reclamacoes:{re:/reclama|ouvidoria/,p:[38],ch:[],c29:[],lp:[LP1],ini:["P1"]},
+ agendamento:{re:/agend|on-?line|whatsapp/,p:[12],ch:[],c29:[],lp:[LP1],ini:["P1"]},
+ unidade:{re:/unidade|caruaru|joao pessoa|agreste/,p:[14,9],ch:[],c29:[],lp:[LP1],ini:["P3","P4"]},
+ mercado:{re:/mercado|participa/,p:[9,14],ch:[],c29:[],lp:[LP1],ini:["P3","P4"]}};
+function temas(s){var x=sem(s),o=[];Object.keys(TEMA).forEach(function(k){if(TEMA[k].re.test(x))o.push(k)});
+ if(o.indexOf("reclamacoes")>=0){var a=o.indexOf("agendamento");if(a>=0&&!/on-?line|whatsapp/.test(x))o.splice(a,1)}return o}
+function uniao(ts,c){var o=[];ts.forEach(function(k){TEMA[k][c].forEach(function(z){if(o.indexOf(z)<0)o.push(z)})});return o}
 var IND={P1:["Agendamentos on-line (% do total)","Reclamações sobre agendamento (%)"],P2:["Tempo médio do laudo de imagem (horas)"],
  P3:["Unidades em operação","Participação de mercado (%)"],P4:["Unidades em operação","Participação de mercado (%)"],
  P5:["Contratos corporativos ativos","Receita com empresas (R$ milhões)"],P6:["Taxa de recoleta (%)","Tempo médio do laudo de imagem (horas)"],
@@ -30,43 +35,45 @@ function pessoa(x){return (x||"").split(",")[0]}
 function iniciativas(){return linhas("e1.a7.t",6,5).map(function(l){return cod(l.c[0])}).filter(Boolean)}
 
 var R={
-"e1.a6.t":function(){var d=[],ls=linhas("e1.a6.t",4,6),vistos={};
+"e1.a6.t":function(){var d=[],ls=linhas("e1.a6.t",4,6),vistos={},conselho={};
  if(!ls.length)return null;
- ls.forEach(function(l){var o=OBJ[l.c[0]],t="Objetivo anual "+l.n+": ";
-  if(!l.c[0]){d.push(t+"qual objetivo do ano esta linha registra?");return}
-  if(vistos[l.c[0]])d.push(t+"esse objetivo já aparece em outra linha.");vistos[l.c[0]]=1;
-  if(!l.c[1])d.push(t+"falta o número de partida. Onde a Rede Arvena está hoje?");
-  else if(l.c[1]!==o.p)d.push(t+"essa partida mede outra coisa. Confiram o número de hoje na página 1 do caso, em Os fatos de 2027.");
-  if(!l.c[2])d.push(t+"falta o número de chegada. Aonde a Rede Arvena quer chegar em 2027?");
-  else if(o.c29.indexOf(l.c[2])>=0)d.push(t+"essa chegada é a meta de 2029. Qual é o passo que cabe em 2027?");
-  else if(l.c[2].indexOf("Outro")!==0&&o.ch.indexOf(l.c[2])<0)d.push(t+"a chegada precisa medir o mesmo que a partida. Releiam as duas.");
+ ls.forEach(function(l){var t="Objetivo anual "+l.n+": ",o=l.c[0],ts=temas(o);
+  if(!o){d.push(t+"qual objetivo do ano esta linha registra? Escrevam a partir de um fato de 2027, na página 1 do caso.");return}
+  var ch_=sem(o).replace(/\s+/g," ");if(vistos[ch_])d.push(t+"esse objetivo já aparece em outra linha.");vistos[ch_]=1;
+  ts.forEach(function(k){if(TEMA[k].conselho)conselho[k]=1});
+  if(!/^[a-z]+(ar|er|ir)\b/.test(sem(o))&&!/\d/.test(o))d.push(t+"comecem com um verbo: reduzir, ampliar, abrir.");
+  var pt=nums(l.c[1]).concat(/\d/.test(o)?nums(o).slice(0,1):[]),ch=nums(l.c[2]).concat(/\d/.test(o)?nums(o).slice(1,2):[]);
+  if(!pt.length)d.push(t+"falta o número de partida. Onde a Rede Arvena está hoje?");
+  else if(ts.length&&!uniao(ts,"p").some(function(z){return pt.indexOf(z)>=0}))d.push(t+"essa partida não bate com o número de hoje. Confiram em Os fatos de 2027, na página 1 do caso.");
+  if(!ch.length)d.push(t+"falta o número de chegada. Aonde a Rede Arvena quer chegar em 2027? Onde o caso não dá esse número, o grupo decide.");
+  else if(uniao(ts,"c29").some(function(z){return ch.indexOf(z)>=0})||(ts.indexOf("mercado")>=0&&/15\s*%/.test(l.c[2]+" "+o)))d.push(t+"essa chegada é a meta de 2029. Qual é o passo que cabe em 2027?");
+  else if(ts.length&&uniao(ts,"ch").length&&!uniao(ts,"ch").some(function(z){return ch.indexOf(z)>=0}))d.push(t+"o conselho já fixou a chegada de 2027 para esse tema. Releiam a página 1 do caso.");
   if(!l.c[3])d.push(t+"falta o prazo. Até quando?");
   if(!l.c[4]||l.c[4]==="Nenhum dos três"||l.c[5]==="Sem ligação")d.push(t+"a que objetivo do conselho ele serve? Objetivo do ano sem ligação com o longo prazo não aproxima a organização de lugar algum.");
-  else if(o.lp.length&&o.lp.indexOf(l.c[4])<0)d.push(t+"releiam os três objetivos do conselho: qual deles esse objetivo do ano aproxima mais diretamente?");
+  else{var lp=uniao(ts,"lp");if(lp.length&&lp.indexOf(l.c[4])<0)d.push(t+"releiam os três objetivos do conselho: qual deles esse objetivo do ano aproxima mais diretamente?")}
   if(l.c[4]&&l.c[4]!=="Nenhum dos três"&&!l.c[5])d.push(t+"falta marcar a ligação: círculo cheio ou vazado?");
  });
- var temConselho=ls.filter(function(l){return OBJ[l.c[0]]&&OBJ[l.c[0]].conselho}).length;
- if(temConselho<2)d.push("O caso traz duas metas de 2027 já definidas pelo conselho. As duas estão entre os objetivos do grupo?");
+ if(Object.keys(conselho).length<2)d.push("O caso traz duas metas de 2027 já definidas pelo conselho. As duas estão entre os objetivos do grupo?");
  return d},
 "e1.a7.t":function(){var d=[],ls=linhas("e1.a7.t",6,5),vistos={},realiza={};
  if(!ls.length)return null;
- var objs1=linhas("e1.a6.t",4,6).map(function(l){return l.c[0]}).filter(Boolean);
- ls.forEach(function(l){var c=cod(l.c[0]),ob=l.c[1],t="Iniciativa "+l.n+": ";
+ var objs={};for(var r=0;r<4;r++){var o=v("e1.a6.t."+r+".0");if(o)objs[r+1]=o}
+ ls.forEach(function(l){var c=cod(l.c[0]),ob=l.c[1],tb_=l.c[2],t="Iniciativa "+l.n+": ";
   if(!l.c[0]){d.push(t+"qual projeto esta linha registra?");return}
   if(vistos[c])d.push(t+"esse projeto já aparece em outra linha.");vistos[c]=1;
   if(!ob)d.push(t+"que objetivo do ano ela realiza? É o canto noroeste da matriz.");
-  else if(ob==="Nenhum objetivo do ano")d.push(t+"um projeto que não realiza nenhum objetivo do ano pertence a esta matriz? Linha vazia no canto noroeste.");
-  else{realiza[ob]=1;
-   if(objs1.length&&objs1.indexOf(ob)<0)d.push(t+"esse objetivo do ano não está entre os objetivos do primeiro momento.");
-   else if(OBJ[ob]&&OBJ[ob].ini.indexOf(c)<0)d.push(t+"esse projeto realiza mesmo esse objetivo do ano? Releiam a descrição dos projetos na página 2 do caso.");}
-  if(l.c[2]){realiza[l.c[2]]=1;if(l.c[2]===ob)d.push(t+"o objetivo em que ela também contribui é o mesmo que ela realiza.");}
+  else if(ob==="0")d.push(t+"um projeto que não realiza nenhum objetivo do ano pertence a esta matriz? Linha vazia no canto noroeste.");
+  else if(!objs[ob])d.push(t+"esse objetivo do ano está em branco no primeiro momento.");
+  else{realiza[ob]=1;var ts=temas(objs[ob]);
+   if(ts.length&&uniao(ts,"ini").indexOf(c)<0)d.push(t+"esse projeto realiza mesmo esse objetivo do ano? Releiam a descrição dos projetos na página 2 do caso.")}
+  if(tb_){if(objs[tb_])realiza[tb_]=1;if(tb_===ob)d.push(t+"o objetivo em que ela também contribui é o mesmo que ela realiza.")}
   if(c==="P7"||c==="P9")return;
   if(!l.c[3])d.push(t+"falta o indicador. Como saber, mês a mês, que ela está funcionando?");
   else if(IND[c]&&IND[c].indexOf(l.c[3])<0)d.push(t+"esse indicador mostra, mês a mês, se essa iniciativa está funcionando? Releiam os Indicadores possíveis na página 2 do caso.");
   if(l.c[3]&&!l.c[4])d.push(t+"o indicador mede esforço ou resultado?");
   else if(l.c[3]&&((l.c[3]==="Unidades em operação")!==(l.c[4]==="Esforço")))d.push(t+"esse indicador conta o que a equipe fez ou informa o que mudou para a Rede Arvena? A apostila, na página 5, separa os dois.");
  });
- objs1.forEach(function(o){if(!realiza[o])d.push("O objetivo do ano “"+o+"” ainda não tem nenhuma iniciativa que o realize. Coluna vazia no canto noroeste: qual projeto do caso o realiza?")});
+ Object.keys(objs).forEach(function(k){if(!realiza[k])d.push("O objetivo do ano “"+objs[k]+"” ainda não tem nenhuma iniciativa que o realize. Coluna vazia no canto noroeste: qual projeto do caso o realiza?")});
  return d},
 "e1.a8.rt":function(){var d=[],ls=linhas("e1.a8.rt",6,3),conta={},ini=iniciativas();
  if(!ls.length)return null;

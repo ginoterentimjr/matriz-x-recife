@@ -92,7 +92,8 @@ def campo(c):
                 elif h.get("dinamico"):  # opções escritas pela própria pessoa em outra tabela (o valor guardado é o número da linha)
                     din = h["dinamico"]
                     inp = (f'<select data-k="{kk}" data-dyn="{din["k"]}" data-dyn-n="{din["n"]}" data-dyn-rot="{e(din["rotulo"])}" aria-label="{e(h["t"])}">'
-                           + '<option value=""></option>' + "".join(f'<option value="{i + 1}">{e(din["rotulo"])} {i + 1}</option>' for i in range(din["n"])) + "</select>")
+                           + '<option value=""></option>' + "".join(f'<option value="{i + 1}">{e(din["rotulo"])} {i + 1}</option>' for i in range(din["n"]))
+                           + (f'<option value="0">{e(din["nenhum"])}</option>' if din.get("nenhum") else "") + "</select>")
                 elif h.get("linha"):
                     inp = f'<input type="text" data-k="{kk}" aria-label="{e(h["t"])}" placeholder="{e(h.get("ph", ""))}">'
                 else:
@@ -250,7 +251,7 @@ if PROF:
     for enc in ENCONTROS:
         corpo += encontro_html(enc)
     os.makedirs(os.path.join(RAIZ, "professor"), exist_ok=True)
-    open(os.path.join(RAIZ, "professor", "Matriz-X-Recife_Workbook_Professor_v9.html"), "w", encoding="utf-8").write(
+    open(os.path.join(RAIZ, "professor", "Matriz-X-Recife_Workbook_Professor_v10.html"), "w", encoding="utf-8").write(
         pagina("Matriz X · Workbook · Versão do professor", corpo, "prof", fontes(True)))
     print("professor ok")
 else:

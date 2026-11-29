@@ -189,8 +189,8 @@
        "tempo": "25 min",
        "passos": [
         "Escrevam os três objetivos do conselho em <b>Objetivos de Longo Prazo</b>, um post-it amarelo por linha.",
-        "Com os fatos de 2027, escrevam até quatro <b>Objetivos Anuais</b>, um por coluna.",
-        "Cada objetivo anual com número de partida, número de chegada e prazo.",
+        "Criem até quatro <b>Objetivos Anuais</b>, um por coluna, a partir dos fatos de 2027.",
+        "Cada objetivo com verbo, número de partida, número de chegada e prazo.",
         "Marquem o canto sudoeste: círculo cheio para ligação direta, vazado para indireta."
        ],
        "meta": [
@@ -220,58 +220,24 @@
          "colunas": [
           {
            "t": "Objetivo anual",
-           "opcoes": [
-            "Reduzir o tempo médio do laudo de imagem",
-            "Ampliar a participação de mercado",
-            "Abrir uma unidade nova",
-            "Ampliar o agendamento on-line",
-            "Reduzir as reclamações sobre agendamento",
-            "Ampliar os contratos corporativos",
-            "Reduzir a taxa de recoleta de amostras"
-           ],
-           "largo": true
+           "linha": true,
+           "largo": true,
+           "ph": "Com verbo, a partir de um fato de 2027 (página 1 do caso)"
           },
           {
            "t": "Partida",
-           "opcoes": [
-            "52 horas",
-            "9% do mercado",
-            "14 unidades",
-            "12% on-line",
-            "38% das reclamações",
-            "41 contratos",
-            "4,1% de recoleta"
-           ]
+           "linha": true,
+           "ph": "O número de hoje"
           },
           {
            "t": "Chegada",
-           "opcoes": [
-            "36 horas",
-            "24 horas",
-            "10% do mercado",
-            "11% do mercado",
-            "15% do mercado",
-            "15 unidades",
-            "30% on-line",
-            "40% on-line",
-            "50% on-line",
-            "20% das reclamações",
-            "55 contratos",
-            "90 contratos",
-            "3% de recoleta",
-            "2% de recoleta",
-            "Outro, anotado na matriz da mesa"
-           ]
+           "linha": true,
+           "ph": "O número de 2027"
           },
           {
            "t": "Prazo",
-           "opcoes": [
-            "Março de 2027",
-            "Abril de 2027",
-            "Junho de 2027",
-            "Setembro de 2027",
-            "Dezembro de 2027"
-           ]
+           "linha": true,
+           "ph": "Até quando"
           },
           {
            "t": "Objetivo de longo prazo",
@@ -293,7 +259,8 @@
           }
          ],
          "fichas": true,
-         "linha": "Objetivo anual"
+         "linha": "Objetivo anual",
+         "dica": "Os objetivos anuais são do grupo: escritos a partir dos fatos de 2027, na página 1 do caso. Depois de registrados aqui, eles aparecem para escolha no segundo momento."
         }
        ],
        "slide": 28,
@@ -359,29 +326,21 @@
           },
           {
            "t": "Objetivo do ano que realiza",
-           "opcoes": [
-            "Reduzir o tempo médio do laudo de imagem",
-            "Ampliar a participação de mercado",
-            "Abrir uma unidade nova",
-            "Ampliar o agendamento on-line",
-            "Reduzir as reclamações sobre agendamento",
-            "Ampliar os contratos corporativos",
-            "Reduzir a taxa de recoleta de amostras",
-            "Nenhum objetivo do ano"
-           ],
+           "dinamico": {
+            "k": "e1.a6.t",
+            "n": 4,
+            "rotulo": "Objetivo anual",
+            "nenhum": "Nenhum objetivo do ano"
+           },
            "largo": true
           },
           {
            "t": "Também contribui para (círculo vazado, opcional)",
-           "opcoes": [
-            "Reduzir o tempo médio do laudo de imagem",
-            "Ampliar a participação de mercado",
-            "Abrir uma unidade nova",
-            "Ampliar o agendamento on-line",
-            "Reduzir as reclamações sobre agendamento",
-            "Ampliar os contratos corporativos",
-            "Reduzir a taxa de recoleta de amostras"
-           ],
+           "dinamico": {
+            "k": "e1.a6.t",
+            "n": 4,
+            "rotulo": "Objetivo anual"
+           },
            "largo": true
           },
           {
@@ -406,7 +365,8 @@
           }
          ],
          "fichas": true,
-         "linha": "Iniciativa"
+         "linha": "Iniciativa",
+         "dica": "A lista de objetivos mostra os que o grupo registrou no primeiro momento."
         },
         {
          "k": "e1.a7.fora",
