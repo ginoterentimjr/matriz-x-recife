@@ -600,34 +600,79 @@
          "ph": "O contexto: o seu projeto, o seu time, a sua organização ou o seu 2027"
         },
         {
-         "k": "e1.a10.lp",
-         "rotulo": "Objetivos de Longo Prazo",
+         "k": "e1.a10.lp1",
+         "rotulo": "O Objetivo de Longo Prazo",
+         "tipo": "texto",
          "dica": "Um, para daqui a três a cinco anos. Quem usa OKR: o Objective.",
-         "linhas": 2
+         "ph": "Onde esse contexto quer chegar em três a cinco anos"
         },
         {
-         "k": "e1.a10.an",
-         "rotulo": "Objetivos Anuais",
+         "k": "e1.a10.ant",
+         "rotulo": "Os Objetivos Anuais",
          "dica": "Dois ou três, com número de partida, de chegada e prazo. Quem usa OKR: os Key Results do ano.",
-         "linhas": 2
+         "tipo": "tabela",
+         "n": 3,
+         "fichas": true,
+         "linha": "Objetivo anual",
+         "colunas": [
+          {
+           "t": "Objetivo do ano",
+           "linha": true,
+           "largo": true,
+           "ph": "O passo de 2027"
+          },
+          {
+           "t": "Partida",
+           "linha": true,
+           "ph": "Onde está hoje"
+          },
+          {
+           "t": "Chegada",
+           "linha": true,
+           "ph": "Aonde quer ir"
+          },
+          {
+           "t": "Prazo",
+           "linha": true,
+           "ph": "Até quando"
+          }
+         ]
         },
         {
-         "k": "e1.a10.in",
-         "rotulo": "Iniciativas",
-         "dica": "Os projetos ou as ações de cada objetivo.",
-         "linhas": 3
-        },
-        {
-         "k": "e1.a10.id",
-         "rotulo": "Indicadores",
-         "dica": "Como saber, mês a mês, que está funcionando?",
-         "linhas": 2
-        },
-        {
-         "k": "e1.a10.rs",
-         "rotulo": "Responsáveis",
-         "dica": "Podem ficar em branco.",
-         "linhas": 2
+         "k": "e1.a10.int",
+         "rotulo": "As Iniciativas, os Indicadores e os Responsáveis",
+         "dica": "Os projetos ou as ações de cada objetivo. O responsável pode ficar em branco.",
+         "tipo": "tabela",
+         "n": 5,
+         "fichas": true,
+         "linha": "Iniciativa",
+         "colunas": [
+          {
+           "t": "Iniciativa",
+           "linha": true,
+           "largo": true,
+           "ph": "O projeto ou a ação"
+          },
+          {
+           "t": "Objetivo do ano que realiza",
+           "dinamico": {
+            "k": "e1.a10.ant",
+            "n": 3,
+            "rotulo": "Objetivo anual"
+           },
+           "largo": true
+          },
+          {
+           "t": "Indicador",
+           "linha": true,
+           "ph": "Como saber, mês a mês, que está funcionando"
+          },
+          {
+           "t": "Responsável",
+           "linha": true,
+           "ph": "Pode ficar em branco"
+          }
+         ]
         },
         {
          "k": "e1.a10.perg",

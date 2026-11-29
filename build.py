@@ -20,7 +20,7 @@ PROF = len(sys.argv) > 1 and sys.argv[1] == "professor"
 REPO = "https://github.com/ginoterentimjr/matriz-x-recife"
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 CSS = open(os.path.join(RAIZ, "src", "estilo.css"), encoding="utf-8").read()
-JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js", "dicas.js"))
+JS = "\n".join(open(os.path.join(RAIZ, "src", f), encoding="utf-8").read() for f in ("app.js", "conta.js", "duvidas.js", "dicas.js", "matriz.js"))
 PAINEL_JS = open(os.path.join(RAIZ, "src", "painel.js"), encoding="utf-8").read()
 API = open(os.path.join(RAIZ, "api.txt"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(RAIZ, "api.txt")) else ""
 ICON_DIR = os.path.join(RAIZ, "src", "icons")
@@ -89,6 +89,12 @@ def campo(c):
                 kk = f"{k}.{r}.{j}"
                 if h.get("opcoes"):
                     inp = f'<select data-k="{kk}" aria-label="{e(h["t"])}">' + "".join(f"<option>{e(o)}</option>" for o in [""] + h["opcoes"]) + "</select>"
+                elif h.get("dinamico"):  # opções escritas pela própria pessoa em outra tabela (o valor guardado é o número da linha)
+                    din = h["dinamico"]
+                    inp = (f'<select data-k="{kk}" data-dyn="{din["k"]}" data-dyn-n="{din["n"]}" data-dyn-rot="{e(din["rotulo"])}" aria-label="{e(h["t"])}">'
+                           + '<option value=""></option>' + "".join(f'<option value="{i + 1}">{e(din["rotulo"])} {i + 1}</option>' for i in range(din["n"])) + "</select>")
+                elif h.get("linha"):
+                    inp = f'<input type="text" data-k="{kk}" aria-label="{e(h["t"])}" placeholder="{e(h.get("ph", ""))}">'
                 else:
                     inp = f'<textarea data-k="{kk}" rows="2" aria-label="{e(h["t"])}" placeholder="{e(h.get("ph", ""))}"></textarea>'
                 largo = ' class="largo"' if h.get("largo") else ""
@@ -244,7 +250,7 @@ if PROF:
     for enc in ENCONTROS:
         corpo += encontro_html(enc)
     os.makedirs(os.path.join(RAIZ, "professor"), exist_ok=True)
-    open(os.path.join(RAIZ, "professor", "Matriz-X-Recife_Workbook_Professor_v6.html"), "w", encoding="utf-8").write(
+    open(os.path.join(RAIZ, "professor", "Matriz-X-Recife_Workbook_Professor_v7.html"), "w", encoding="utf-8").write(
         pagina("Matriz X · Workbook · Versão do professor", corpo, "prof", fontes(True)))
     print("professor ok")
 else:
