@@ -552,8 +552,8 @@
       {
        "t": "atividade",
        "id": "e1-a10",
-       "titulo": "Individualmente: o esboço da sua Matriz X",
-       "tempo": "10 min",
+       "titulo": "Depois da oficina: o esboço da sua Matriz X",
+       "tempo": "Depois da oficina",
        "passos": [
         "Em <b>Organização ou Área</b>, o contexto: o seu projeto, o seu time, a sua organização ou o seu 2027.",
         "Um <b>Objetivo de Longo Prazo</b>, no sul: onde esse contexto quer chegar em três a cinco anos.",
@@ -571,11 +571,11 @@
         ],
         [
          "Entrega",
-         "O esboço da sua matriz, que vai para casa com você"
+         "O esboço da sua matriz, enviado ao Gino Terentim: gino@ginoterentim.com ou WhatsApp (61) 99241-1972"
         ],
         [
          "Tempo",
-         "10 min"
+         "Depois da oficina"
         ]
        ],
        "campos": [
@@ -672,54 +672,48 @@
        "pontos": [
         "Qualquer contexto serve: o projeto, o time, a organização ou o próprio 2027, pessoal ou impessoal.",
         "Quem não conhece um objetivo escreve o que supõe e marca com ponto de interrogação.",
-        "O A3 vai para casa: o esboço continua depois da oficina."
+        "O esboço fica para depois da oficina: registre aqui, no workbook, ou no A3, e compartilhe com o Gino Terentim pelo gino@ginoterentim.com ou pelo WhatsApp (61) 99241-1972."
        ]
       },
       {
        "t": "atividade",
        "id": "e1-a11",
-       "titulo": "Aplicação em trios: quatro minutos",
-       "tempo": "4 min",
+       "titulo": "Em grupo: a conversa que se tornou indispensável",
+       "tempo": "5 min",
        "passos": [
-        "Formem trios, de preferência com pessoas de organizações diferentes.",
-        "“Que conversa a sua matriz tornou inadiável, e com quem?”",
-        "“O que desta manhã cabe na próxima reunião do seu projeto, sem depender de ninguém de fora?”",
-        "Registrem as duas respostas na página 6 da apostila."
+        "No próprio grupo, cada pessoa responde à pergunta.",
+        "“Que conversa na sua organização este momento de reflexão tornou indispensável?”",
+        "O grupo escolhe uma resposta para compartilhar com a turma.",
+        "Um porta-voz de cada grupo apresenta a resposta, em uma frase."
        ],
        "meta": [
         [
          "Com quem",
-         "Trios, de organizações diferentes"
+         "Em grupo, com os colegas do caso"
         ],
         [
          "Material",
-         "04 Matriz X individual; 01 Apostila, página 6"
+         "01 Apostila, página 6, para anotar"
         ],
         [
          "Entrega",
-         "A conversa, a pessoa e o primeiro passo, ditos em voz alta"
+         "Uma conversa por grupo, dita em voz alta à turma"
         ],
         [
          "Tempo",
-         "4 min"
+         "5 min"
         ]
        ],
        "campos": [
         {
          "k": "e1.a11.conv",
-         "rotulo": "A Conversa Que a Matriz Tornou Inadiável, e Com Quem",
-         "dica": "",
-         "linhas": 2
-        },
-        {
-         "k": "e1.a11.passo",
-         "rotulo": "O Primeiro Passo, Sem Depender de Ninguém de Fora",
-         "dica": "",
+         "rotulo": "A Conversa Que Este Momento Tornou Indispensável",
+         "dica": "Na sua organização, e com quem.",
          "linhas": 2
         }
        ],
        "slide": 49,
-       "exemplo": "<p>“Peço quinze minutos à minha diretora para mostrar os três projetos que não encontrei em objetivo nenhum.”</p>"
+       "exemplo": "<p>“A conversa com a minha diretora sobre os três projetos que não encontrei em objetivo nenhum.”</p>"
       }
      ]
     },
