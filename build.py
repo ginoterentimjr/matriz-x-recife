@@ -91,10 +91,12 @@ def campo(c):
                     inp = f'<select data-k="{kk}" aria-label="{e(h["t"])}">' + "".join(f"<option>{e(o)}</option>" for o in [""] + h["opcoes"]) + "</select>"
                 else:
                     inp = f'<textarea data-k="{kk}" rows="2" aria-label="{e(h["t"])}" placeholder="{e(h.get("ph", ""))}"></textarea>'
-                tds += f'<td data-th="{e(h["t"])}">{inp}</td>'
-            lin += f"<tr>{tds}</tr>"
+                largo = ' class="largo"' if h.get("largo") else ""
+                tds += f'<td data-th="{e(h["t"])}"{largo}>{inp}</td>'
+            nlin = f' data-n="{e(c.get("linha", "Linha"))} {r + 1}"' if c.get("fichas") else ""
+            lin += f"<tr{nlin}>{tds}</tr>"
         extra = ('<div class="mapa" data-mapa="' + k + '"></div>' if c.get("mapa") else "") + ('<div class="curva" data-curva="' + k + '"></div>' if c.get("curva") else "")
-        corpo = f'<div class="tabela-w"><table class="tabela" data-tabela="{k}"><thead><tr>{cab}</tr></thead><tbody>{lin}</tbody></table></div>{extra}'
+        corpo = f'<div class="tabela-w"><table class="tabela{' tabela--fichas' if c.get('fichas') else ''}" data-tabela="{k}"><thead><tr>{cab}</tr></thead><tbody>{lin}</tbody></table></div>{extra}'
     return f'<div class="campo">{rot}{dica}{corpo}</div>'
 
 

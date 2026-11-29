@@ -219,26 +219,80 @@
          "n": 4,
          "colunas": [
           {
-           "t": "Objetivo anual"
-          },
-          {
-           "t": "Partida"
-          },
-          {
-           "t": "Chegada"
-          },
-          {
-           "t": "Prazo"
-          },
-          {
-           "t": "Ligação com o longo prazo",
+           "t": "Objetivo anual",
            "opcoes": [
-            "Cheia",
-            "Vazada",
+            "Reduzir o tempo médio do laudo de imagem",
+            "Ampliar a participação de mercado",
+            "Abrir uma unidade nova",
+            "Ampliar o agendamento on-line",
+            "Reduzir as reclamações sobre agendamento",
+            "Ampliar os contratos corporativos",
+            "Reduzir a taxa de recoleta de amostras"
+           ],
+           "largo": true
+          },
+          {
+           "t": "Partida",
+           "opcoes": [
+            "52 horas",
+            "9% do mercado",
+            "14 unidades",
+            "12% on-line",
+            "38% das reclamações",
+            "41 contratos",
+            "4,1% de recoleta"
+           ]
+          },
+          {
+           "t": "Chegada",
+           "opcoes": [
+            "36 horas",
+            "24 horas",
+            "10% do mercado",
+            "11% do mercado",
+            "15% do mercado",
+            "15 unidades",
+            "30% on-line",
+            "50% on-line",
+            "20% das reclamações",
+            "55 contratos",
+            "90 contratos",
+            "3% de recoleta",
+            "2% de recoleta",
+            "Outro, anotado na matriz da mesa"
+           ]
+          },
+          {
+           "t": "Prazo",
+           "opcoes": [
+            "Março de 2027",
+            "Abril de 2027",
+            "Junho de 2027",
+            "Setembro de 2027",
+            "Dezembro de 2027"
+           ]
+          },
+          {
+           "t": "Objetivo de longo prazo",
+           "opcoes": [
+            "1 · Primeira escolha em imagem, 15% do mercado",
+            "2 · Todo laudo em até 24 horas",
+            "3 · Dobrar a receita com empresas",
+            "Nenhum dos três"
+           ],
+           "largo": true
+          },
+          {
+           "t": "Ligação",
+           "opcoes": [
+            "Círculo cheio: direta",
+            "Círculo vazado: indireta",
             "Sem ligação"
            ]
           }
-         ]
+         ],
+         "fichas": true,
+         "linha": "Objetivo anual"
         }
        ],
        "slide": 27,
@@ -288,10 +342,32 @@
          "n": 6,
          "colunas": [
           {
-           "t": "Iniciativa"
+           "t": "Iniciativa",
+           "opcoes": [
+            "P1 Agendamento on-line e por WhatsApp",
+            "P2 Telerradiologia com laudistas remotos",
+            "P3 Unidade nova em Caruaru",
+            "P4 Unidade nova em João Pessoa",
+            "P5 Programa de contas corporativas",
+            "P6 Troca do sistema do laboratório",
+            "P7 Nova identidade visual e site",
+            "P8 Programa de redução de recoleta",
+            "P9 Reforma do auditório da sede"
+           ],
+           "largo": true
           },
           {
-           "t": "Indicador"
+           "t": "Indicador",
+           "opcoes": [
+            "Tempo médio do laudo de imagem (horas)",
+            "Participação de mercado (%)",
+            "Agendamentos on-line (% do total)",
+            "Reclamações sobre agendamento (%)",
+            "Contratos corporativos ativos",
+            "Receita com empresas (R$ milhões)",
+            "Taxa de recoleta (%)",
+            "Unidades em operação"
+           ]
           },
           {
            "t": "Esforço ou resultado",
@@ -300,7 +376,9 @@
             "Esforço"
            ]
           }
-         ]
+         ],
+         "fichas": true,
+         "linha": "Iniciativa"
         }
        ],
        "slide": 31,
@@ -343,10 +421,53 @@
        ],
        "campos": [
         {
-         "k": "e1.a8.resp",
+         "k": "e1.a8.rt",
          "rotulo": "O Responsável de Cada Iniciativa",
          "dica": "Um único círculo cheio por iniciativa.",
-         "linhas": 3
+         "tipo": "tabela",
+         "n": 6,
+         "colunas": [
+          {
+           "t": "Iniciativa",
+           "opcoes": [
+            "P1 Agendamento on-line e por WhatsApp",
+            "P2 Telerradiologia com laudistas remotos",
+            "P3 Unidade nova em Caruaru",
+            "P4 Unidade nova em João Pessoa",
+            "P5 Programa de contas corporativas",
+            "P6 Troca do sistema do laboratório",
+            "P7 Nova identidade visual e site",
+            "P8 Programa de redução de recoleta",
+            "P9 Reforma do auditório da sede"
+           ],
+           "largo": true
+          },
+          {
+           "t": "Quem responde (círculo cheio)",
+           "opcoes": [
+            "Helena Barros, Operações",
+            "Rodrigo Siqueira, Comercial",
+            "Paula Menezes, Tecnologia",
+            "André Falcão, Imagem",
+            "Marcos Lira, Expansão",
+            "Júlia Amaral, Qualidade"
+           ]
+          },
+          {
+           "t": "Quem apoia (círculo vazado)",
+           "opcoes": [
+            "Helena Barros, Operações",
+            "Rodrigo Siqueira, Comercial",
+            "Paula Menezes, Tecnologia",
+            "André Falcão, Imagem",
+            "Marcos Lira, Expansão",
+            "Júlia Amaral, Qualidade",
+            "Ninguém"
+           ]
+          }
+         ],
+         "fichas": true,
+         "linha": "Iniciativa"
         },
         {
          "k": "e1.a8.t",
@@ -355,18 +476,50 @@
          "n": 4,
          "colunas": [
           {
-           "t": "De quem"
+           "t": "De quem",
+           "opcoes": [
+            "Helena Barros, Operações",
+            "Rodrigo Siqueira, Comercial",
+            "Paula Menezes, Tecnologia",
+            "André Falcão, Imagem",
+            "Marcos Lira, Expansão",
+            "Júlia Amaral, Qualidade"
+           ]
           },
           {
-           "t": "O quê"
+           "t": "O quê",
+           "opcoes": [
+            "Integração do sistema de imagens, para o P2",
+            "Agenda única dos equipamentos, para o P1",
+            "Agendamento on-line para empresas, do P1 para o P5",
+            "Equipe contratada e treinada, para o P3",
+            "Outro, anotado na matriz da mesa"
+           ],
+           "largo": true
           },
           {
-           "t": "Até quando"
+           "t": "Até quando",
+           "opcoes": [
+            "Março de 2027",
+            "Abril de 2027",
+            "Junho de 2027",
+            "Setembro de 2027",
+            "Dezembro de 2027",
+            "60 dias antes da abertura"
+           ]
           },
           {
-           "t": "Aviso de atraso"
+           "t": "Aviso de atraso",
+           "opcoes": [
+            "Na reunião semanal",
+            "Na reunião quinzenal",
+            "Na revisão mensal da matriz",
+            "Assim que o atraso for previsto"
+           ]
           }
-         ]
+         ],
+         "fichas": true,
+         "linha": "Interface"
         }
        ],
        "slide": 36,

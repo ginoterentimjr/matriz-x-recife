@@ -72,3 +72,8 @@ $("[data-exportar]").forEach(function(b){b.addEventListener("click",function(){
 $("[data-imprimir]").forEach(function(b){b.addEventListener("click",function(){$("details").forEach(function(d){d.open=true});window.print()})});
 var pg=document.body.getAttribute("data-pg");$(".nav a").forEach(function(a){if(a.getAttribute("href")===pg+".html")a.classList.add("ativo")});
 })();
+// fichas do caso: no celular, o texto completo da opção escolhida aparece embaixo da seleção
+(function(){var ss=document.querySelectorAll(".tabela--fichas select");if(!ss.length)return;
+ss.forEach(function(s){var m=document.createElement("small");m.className="escolha";m.setAttribute("aria-hidden","true");s.parentNode.appendChild(m);s._m=m});
+function at(){ss.forEach(function(s){s._m.textContent=s.value||""})}
+ss.forEach(function(s){s.addEventListener("change",at)});at();setInterval(at,1500)})();

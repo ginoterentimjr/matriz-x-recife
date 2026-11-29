@@ -314,6 +314,19 @@ input[type=email],input[type=password]{width:100%;font:inherit;font-size:18px;co
 .pd__leitura{font-size:13.5px;font-weight:700;letter-spacing:.02em;color:#8D8377;margin:0 0 10px}
 .pd__leitura--ok{color:#2F6B4F}
 @media (max-width:560px){.abas{flex-wrap:nowrap;gap:0}.aba{flex:0 1 auto;white-space:nowrap;font-size:15px;padding:11px 10px;gap:6px}.aba svg{display:none}}
+/* tabelas do caso em fichas: uma ficha por linha, com seleção e rótulo em cada campo */
+.tabela.tabela--fichas,.tabela.tabela--fichas tbody{display:block;width:100%}
+.tabela.tabela--fichas thead{display:none}
+.tabela.tabela--fichas tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px 16px;padding:14px 18px 16px;margin:0 0 12px;border:1px solid var(--linha);border-radius:12px;background:#fff}
+.tabela.tabela--fichas tr:before{content:attr(data-n);grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--lar)}
+.tabela.tabela--fichas td{display:block;border:0;padding:0;min-width:0;background:none}
+.tabela.tabela--fichas td.largo{grid-column:1/-1}
+.tabela.tabela--fichas td:before{content:attr(data-th);display:block;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--fraco);margin-bottom:5px}
+.tabela.tabela--fichas select{width:100%;min-width:0}
+.tabela.tabela--fichas tr{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.tabela.tabela--fichas select{font-size:15px}
+.tabela.tabela--fichas .escolha{display:none}
+@media(max-width:760px){.tabela.tabela--fichas .escolha:not(:empty){display:block;font-size:13px;line-height:1.35;color:var(--tinta);margin-top:5px}}
 </style></head>
 <body data-pg="index">
 <header class="topo"><a class="marca" href="index.html"><img src="logo-gt-mark.png" alt=""><span><b>GINO TERENTIM</b><i>RETHINKING LEARNING</i></span></a><nav class="nav"><a href="index.html">Meu mapa</a><a href="e1.html">A oficina</a><a href="mentoria.html">Mentoria</a></nav><span class="conta" data-conta></span></header>
@@ -393,6 +406,11 @@ $("[data-exportar]").forEach(function(b){b.addEventListener("click",function(){
 $("[data-imprimir]").forEach(function(b){b.addEventListener("click",function(){$("details").forEach(function(d){d.open=true});window.print()})});
 var pg=document.body.getAttribute("data-pg");$(".nav a").forEach(function(a){if(a.getAttribute("href")===pg+".html")a.classList.add("ativo")});
 })();
+// fichas do caso: no celular, o texto completo da opção escolhida aparece embaixo da seleção
+(function(){var ss=document.querySelectorAll(".tabela--fichas select");if(!ss.length)return;
+ss.forEach(function(s){var m=document.createElement("small");m.className="escolha";m.setAttribute("aria-hidden","true");s.parentNode.appendChild(m);s._m=m});
+function at(){ss.forEach(function(s){s._m.textContent=s.value||""})}
+ss.forEach(function(s){s.addEventListener("change",at)});at();setInterval(at,1500)})();
 
 (function(){
 "use strict";
