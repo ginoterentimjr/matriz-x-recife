@@ -359,6 +359,20 @@
            "largo": true
           },
           {
+           "t": "Objetivo do ano que realiza",
+           "opcoes": [
+            "Reduzir o tempo médio do laudo de imagem",
+            "Ampliar a participação de mercado",
+            "Abrir uma unidade nova",
+            "Ampliar o agendamento on-line",
+            "Reduzir as reclamações sobre agendamento",
+            "Ampliar os contratos corporativos",
+            "Reduzir a taxa de recoleta de amostras",
+            "Nenhum objetivo do ano"
+           ],
+           "largo": true
+          },
+          {
            "t": "Indicador",
            "opcoes": [
             "Tempo médio do laudo de imagem (horas)",
