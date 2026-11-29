@@ -143,16 +143,16 @@
        "slide": 16,
        "exemplo": "<p>“Projeto: novo portal de atendimento. Indicador: tempo de resposta. Objetivo do ano: não sei dizer.” A cadeia se interrompeu no terceiro elo.</p>",
        "pontos": [
-        "Projeto sem vínculo: tem responsável, orçamento e cronograma, e nenhum objetivo anual depende dele. Na matriz, linha vazia no canto noroeste.",
-        "Objetivo descoberto: a meta está aprovada, com número e prazo, e nenhum projeto a realiza. Na matriz, coluna vazia no canto noroeste.",
-        "Indicador de esforço: reuniões realizadas, horas de treinamento, documentos publicados; o trabalho feito, sem o que mudou. Na matriz, fica invisível e depende de uma pergunta."
+        "Projeto sem vínculo: tem responsável, orçamento e cronograma, e nenhum objetivo anual depende dele. A pergunta que o revela: “Que objetivo do ano esse projeto realiza?”",
+        "Objetivo descoberto: a meta está aprovada, com número e prazo, e nenhum projeto a realiza. A pergunta que o revela: “Que projeto realiza esta meta?”",
+        "Indicador de esforço: reuniões realizadas, horas de treinamento, documentos publicados; o trabalho feito, sem o que mudou. A pergunta que o revela: “O que mudou com as 12 reuniões?”"
        ]
       },
       {
        "t": "conceito",
        "titulo": "De onde vem o método e como a matriz se lê",
        "fonte": "Akao, Y. (org.). Hoshin Kanri. Productivity Press, 1991; Jackson, T. L. Hoshin Kanri for the Lean Enterprise. Productivity Press, 2006. Apostila, páginas 3 e 4.",
-       "html": "<div class='cards3'><div><b>Yoji Akao · 1991</b><p>Hoshin Kanri: poucos objetivos de ruptura, desdobrados em cascata e ajustados em conversa entre os níveis. Hoshin junta dois ideogramas, direção e agulha: a bússola.</p></div><div><b>Thomas L. Jackson · 2006</b><p>A Matriz X numa única folha, em cinco seções: Objetivos de Longo Prazo (sul), Objetivos Anuais (oeste), Iniciativas (norte), Indicadores (leste) e Responsáveis.</p></div><div><b>A leitura</b><p>Do sul, no sentido horário. Os cantos ligam as seções vizinhas. Círculo cheio: ligação direta ou responsável principal; vazado: ligação indireta, apoio ou interface. Um único círculo cheio por iniciativa em Responsáveis.</p></div></div>"
+       "html": "<div class='cards3'><div><b>Yoji Akao · 1991</b><p>Hoshin Kanri: poucos objetivos de ruptura, desdobrados em cascata e ajustados em conversa entre os níveis. Hoshin junta dois ideogramas, direção e agulha: a bússola.</p></div><div><b>Thomas L. Jackson · 2006</b><p>A Matriz X numa única folha, em cinco seções: Objetivos de Longo Prazo (sul), Objetivos Anuais (oeste), Iniciativas (norte), Indicadores (leste) e Responsáveis.</p></div><div><b>A leitura</b><p>Do sul, no sentido horário. Os cantos ligam as seções vizinhas. Círculo cheio: ligação direta ou responsável principal; vazado: ligação indireta, apoio ou interface. Um único círculo cheio por iniciativa em Responsáveis.</p></div></div><p><b>Os três desvios na matriz.</b> Linha vazia no canto noroeste: projeto sem vínculo. Coluna vazia no canto noroeste: objetivo descoberto. O indicador de esforço deixa a coluna preenchida e a matriz com aparência de completa: quem o revela é a pergunta “o que mudou?”.</p>"
       },
       {
        "t": "conceito",
@@ -297,7 +297,7 @@
          "linha": "Objetivo anual"
         }
        ],
-       "slide": 27,
+       "slide": 28,
        "exemplo": "<p>“Reduzir o tempo médio do laudo de imagem de 52 para 36 horas até dezembro de 2027”, com círculo cheio no objetivo do laudo em 24 horas.</p>",
        "pontos": [
         "Laudo de imagem de 52 para 36 horas até dezembro de 2027.",
@@ -397,7 +397,7 @@
          "linha": "Iniciativa"
         }
        ],
-       "slide": 31,
+       "slide": 32,
        "exemplo": "<p>“Telerradiologia com laudistas remotos”: círculo cheio no objetivo do laudo em 36 horas e no indicador tempo médio do laudo de imagem.</p>",
        "pontos": [
         "Esforço ou resultado: “O que estará diferente, e como alguém de fora da equipe perceberia?”",
@@ -538,7 +538,7 @@
          "linha": "Interface"
         }
        ],
-       "slide": 36,
+       "slide": 37,
        "exemplo": "<p>“Telerradiologia”: círculo cheio em André Falcão, vazado em Paula Menezes. Interface: Tecnologia, integração do sistema de imagens, até abril de 2027, aviso na reunião semanal.</p>",
        "pontos": [
         "Um responsável por iniciativa: telerradiologia com André Falcão.",
@@ -681,7 +681,7 @@
          "linhas": 2
         }
        ],
-       "slide": 46,
+       "slide": 47,
        "exemplo": "<p>contexto, “o meu 2027”; longo prazo, “ser referência em gestão de portfólio até 2029”; no ano, “certificação PfMP até junho de 2027”.</p>",
        "pontos": [
         "Qualquer contexto serve: o projeto, o time, a organização ou o próprio 2027, pessoal ou impessoal.",
@@ -732,7 +732,7 @@
          "linhas": 2
         }
        ],
-       "slide": 47,
+       "slide": 48,
        "exemplo": "<p>“Peço quinze minutos à minha diretora para mostrar os três projetos que não encontrei em objetivo nenhum.”</p>"
       }
      ]
@@ -801,7 +801,7 @@
          ]
         }
        ],
-       "slide": 48
+       "slide": 49
       }
      ]
     }
