@@ -150,7 +150,7 @@ def bloco_html(b, enc):
     return o
 
 
-DIA_ISO, DIA = "2026-11-29", "29/11"
+DIA_ISO, DIA = "2026-11-28", "29/11"  # aberto na véspera, a pedido do Gino, para o teste dele
 FASES = (("O método", 1), ("A construção", 2))
 
 
