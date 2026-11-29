@@ -357,3 +357,4 @@ html.mx-aberta,html.mx-aberta body{overflow:hidden}
  html.mx-print .mx-svg svg{width:100%!important;height:auto!important;max-height:146mm}
  html.mx-print .mx-itf-w{break-inside:avoid;page-break-inside:avoid}
 }
+.mx-fora{margin:14px 0 0;font-size:15px}

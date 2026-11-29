@@ -360,6 +360,7 @@ html.mx-aberta,html.mx-aberta body{overflow:hidden}
  html.mx-print .mx-svg svg{width:100%!important;height:auto!important;max-height:146mm}
  html.mx-print .mx-itf-w{break-inside:avoid;page-break-inside:avoid}
 }
+.mx-fora{margin:14px 0 0;font-size:15px}
 </style></head>
 <body data-pg="mentoria">
 <header class="topo"><a class="marca" href="index.html"><img src="logo-gt-mark.png" alt=""><span><b>GINO TERENTIM</b><i>RETHINKING LEARNING</i></span></a><nav class="nav"><a href="index.html">Meu mapa</a><a href="e1.html">A oficina</a><a href="mentoria.html">Mentoria</a></nav><span class="conta" data-conta></span></header>
@@ -728,7 +729,7 @@ function linhas(k,n,c){var o=[];for(var r=0;r<n;r++){var l=[];for(var j=0;j<c;j+
 var LP1="1 · Primeira escolha em imagem, 15% do mercado",LP2="2 · Todo laudo em até 24 horas",LP3="3 · Dobrar a receita com empresas";
 var OBJ={
  "Reduzir o tempo médio do laudo de imagem":{p:"52 horas",ch:["36 horas"],c29:["24 horas"],lp:[LP2],ini:["P2"],conselho:1},
- "Ampliar a participação de mercado":{p:"9% do mercado",ch:["10% do mercado","10,5% do mercado","11% do mercado"],c29:["15% do mercado"],lp:[LP1],ini:["P3","P4"]},
+ "Ampliar a participação de mercado":{p:"9% do mercado",ch:["10% do mercado","11% do mercado"],c29:["15% do mercado"],lp:[LP1],ini:["P3","P4"]},
  "Abrir uma unidade nova":{p:"14 unidades",ch:["15 unidades"],c29:[],lp:[LP1],ini:["P3","P4"]},
  "Ampliar o agendamento on-line":{p:"12% on-line",ch:["30% on-line","40% on-line","50% on-line"],c29:[],lp:[LP1],ini:["P1"]},
  "Reduzir as reclamações sobre agendamento":{p:"38% das reclamações",ch:["20% das reclamações"],c29:[],lp:[LP1],ini:["P1"]},
@@ -747,7 +748,7 @@ var DEP={"Integração do sistema de imagens, para o P2":{de:"Paula Menezes",ate
  "Equipe contratada e treinada, para o P3":{de:"Helena Barros",ate:"60 dias antes da abertura",p:"P3"}};
 function cod(x){return (x||"").split(" ")[0]}
 function pessoa(x){return (x||"").split(",")[0]}
-function iniciativas(){return linhas("e1.a7.t",6,4).map(function(l){return cod(l.c[0])}).filter(Boolean)}
+function iniciativas(){return linhas("e1.a7.t",6,5).map(function(l){return cod(l.c[0])}).filter(Boolean)}
 
 var R={
 "e1.a6.t":function(){var d=[],ls=linhas("e1.a6.t",4,6),vistos={};
@@ -768,7 +769,7 @@ var R={
  var temConselho=ls.filter(function(l){return OBJ[l.c[0]]&&OBJ[l.c[0]].conselho}).length;
  if(temConselho<2)d.push("O caso traz duas metas de 2027 já definidas pelo conselho. As duas estão entre os objetivos do grupo?");
  return d},
-"e1.a7.t":function(){var d=[],ls=linhas("e1.a7.t",6,4),vistos={},realiza={};
+"e1.a7.t":function(){var d=[],ls=linhas("e1.a7.t",6,5),vistos={},realiza={};
  if(!ls.length)return null;
  var objs1=linhas("e1.a6.t",4,6).map(function(l){return l.c[0]}).filter(Boolean);
  ls.forEach(function(l){var c=cod(l.c[0]),ob=l.c[1],t="Iniciativa "+l.n+": ";
@@ -779,11 +780,12 @@ var R={
   else{realiza[ob]=1;
    if(objs1.length&&objs1.indexOf(ob)<0)d.push(t+"esse objetivo do ano não está entre os objetivos do primeiro momento.");
    else if(OBJ[ob]&&OBJ[ob].ini.indexOf(c)<0)d.push(t+"esse projeto realiza mesmo esse objetivo do ano? Releiam a descrição dos projetos na página 2 do caso.");}
+  if(l.c[2]){realiza[l.c[2]]=1;if(l.c[2]===ob)d.push(t+"o objetivo em que ela também contribui é o mesmo que ela realiza.");}
   if(c==="P7"||c==="P9")return;
-  if(!l.c[2])d.push(t+"falta o indicador. Como saber, mês a mês, que ela está funcionando?");
-  else if(IND[c]&&IND[c].indexOf(l.c[2])<0)d.push(t+"esse indicador mostra, mês a mês, se essa iniciativa está funcionando? Releiam os Indicadores possíveis na página 2 do caso.");
-  if(l.c[2]&&!l.c[3])d.push(t+"o indicador mede esforço ou resultado?");
-  else if(l.c[2]&&((l.c[2]==="Unidades em operação")!==(l.c[3]==="Esforço")))d.push(t+"esse indicador conta o que a equipe fez ou informa o que mudou para a Rede Arvena? A apostila, na página 5, separa os dois.");
+  if(!l.c[3])d.push(t+"falta o indicador. Como saber, mês a mês, que ela está funcionando?");
+  else if(IND[c]&&IND[c].indexOf(l.c[3])<0)d.push(t+"esse indicador mostra, mês a mês, se essa iniciativa está funcionando? Releiam os Indicadores possíveis na página 2 do caso.");
+  if(l.c[3]&&!l.c[4])d.push(t+"o indicador mede esforço ou resultado?");
+  else if(l.c[3]&&((l.c[3]==="Unidades em operação")!==(l.c[4]==="Esforço")))d.push(t+"esse indicador conta o que a equipe fez ou informa o que mudou para a Rede Arvena? A apostila, na página 5, separa os dois.");
  });
  objs1.forEach(function(o){if(!realiza[o])d.push("O objetivo do ano “"+o+"” ainda não tem nenhuma iniciativa que o realize. Coluna vazia no canto noroeste: qual projeto do caso o realiza?")});
  return d},
@@ -859,17 +861,17 @@ var LPK=["1 · Primeira escolha em imagem, 15% do mercado","2 · Todo laudo em a
 var LPG=["Ser a primeira escolha em imagem no Nordeste, com 15% do mercado, até 2029",
  "Entregar todo laudo de imagem em até 24 horas, até 2029","Dobrar a receita com empresas clientes até 2029"];
 function grupo(){
- var d={titulo:"A Matriz X do grupo",sub:"Rede Arvena de Diagnósticos, caso fictício",tom:"#2F6B6F",lp:LPG.slice(),an:[],sw:[],ini:[],nw:[],ind:[],ne:[],resp:[],rg:{},itf:[]},chaves=[];
+ var d={titulo:"A Matriz X do grupo",sub:"Rede Arvena de Diagnósticos, caso fictício",tom:"#2F6B6F",lp:LPG.slice(),an:[],sw:[],ini:[],nw:[],nw2:[],rgl:{},fora:v("e1.a7.fora"),ind:[],ne:[],resp:[],rg:{},itf:[]},chaves=[];
  for(var r=0;r<4;r++){var b="e1.a6.t."+r+".",o=v(b+0);if(!o)continue;
   d.an.push(o+fim(v(b+1),v(b+2),v(b+3),1));chaves.push(o);
   var li=LPK.indexOf(v(b+4)),lg=v(b+5);d.sw.push(li>=0&&lg!=="Sem ligação"?{l:li,m:lg.indexOf("vazado")>=0?"v":"c"}:null)}
  for(r=0;r<6;r++){b="e1.a7.t."+r+".";var p=v(b+0);if(!p)continue;
-  d.ini.push(p);d.nw.push(chaves.indexOf(v(b+1)));
-  var ind=v(b+2);if(ind){var rot=ind+(v(b+3)==="Esforço"?" · esforço":""),di=d.ind.indexOf(rot);if(di<0){d.ind.push(rot);di=d.ind.length-1}d.ne.push(di)}else d.ne.push(-1)}
+  d.ini.push(p);d.nw.push(chaves.indexOf(v(b+1)));d.nw2.push(chaves.indexOf(v(b+2)));
+  var ind=v(b+3);if(ind){var rot=ind+(v(b+4)==="Esforço"?" · esforço":""),di=d.ind.indexOf(rot);if(di<0){d.ind.push(rot);di=d.ind.length-1}d.ne.push(di)}else d.ne.push(-1)}
  for(r=0;r<6;r++){b="e1.a8.rt."+r+".";var pr=v(b+0).split(" ")[0];if(!pr)continue;
   var ri=-1;d.ini.forEach(function(x,i){if(x.split(" ")[0]===pr)ri=i});if(ri<0)continue;
   [[v(b+1),"c"],[v(b+2),"v"]].forEach(function(z){if(!z[0]||z[0]==="Ninguém")return;var n=z[0].split(",")[0],pi=d.resp.indexOf(n);
-   if(pi<0){d.resp.push(n);pi=d.resp.length-1}if(d.rg[ri+"_"+pi]!=="c")d.rg[ri+"_"+pi]=z[1]})}
+   if(pi<0){d.resp.push(n);pi=d.resp.length-1}if(d.rg[ri+"_"+pi]!=="c"){d.rg[ri+"_"+pi]=z[1];var le=v(b+3).charAt(0);if(z[1]==="v"&&le)d.rgl[ri+"_"+pi]=le}})}
  for(r=0;r<4;r++){b="e1.a8.t."+r+".";var l=[v(b+0),v(b+1),v(b+2),v(b+3)];if(l.join(""))d.itf.push(l)}
  d.vazio=!d.an.length&&!d.ini.length;return d}
 function minha(){
@@ -920,9 +922,9 @@ function svg(d){
  if(nR)txt(xR+nR*cw/2,yC+S+18,"RESPONSÁVEIS",10.5,"#6E655C",700,"middle");
  // cantos
  for(r=0;r<nI;r++){y=yC-(r+1)*rh;
-  for(a=0;a<nA;a++){x=cx-(a+1)*cw;rect(x,y,cw,rh,"#FBF8F3");if(d.nw[r]===a)marca(x+cw/2,y+rh/2,"c")}
+  for(a=0;a<nA;a++){x=cx-(a+1)*cw;rect(x,y,cw,rh,"#FBF8F3");if(d.nw[r]===a)marca(x+cw/2,y+rh/2,"c");else if(d.nw2&&d.nw2[r]===a)marca(x+cw/2,y+rh/2,"v")}
   for(j=0;j<nD;j++){x=xE+j*cw;rect(x,y,cw,rh,"#FBF8F3");if(d.ne[r]===j)marca(x+cw/2,y+rh/2,"c")}
-  for(p=0;p<nR;p++){x=xR+p*cw;rect(x,y,cw,rh,"#FBF8F3");marca(x+cw/2,y+rh/2,d.rg[r+"_"+p])}}
+  for(p=0;p<nR;p++){x=xR+p*cw;rect(x,y,cw,rh,"#FBF8F3");var lt=d.rgl&&d.rgl[r+"_"+p];if(lt){o.push('<circle cx="'+(x+cw/2)+'" cy="'+(y+rh/2)+'" r="11.5" fill="#fff" stroke="'+INK+'" stroke-width="1.8"/>');txt(x+cw/2,y+rh/2+4.5,lt,12.5,INK,700,"middle")}else marca(x+cw/2,y+rh/2,d.rg[r+"_"+p])}}
  for(l=0;l<nL;l++){y=yC+S+l*rh;for(a=0;a<nA;a++){x=cx-(a+1)*cw;rect(x,y,cw,rh,"#FBF8F3");var s=d.sw[a];if(s&&s.l===l)marca(x+cw/2,y+rh/2,s.m)}}
  // legenda
  var yl=yC+S+nL*rh+30;
@@ -940,6 +942,7 @@ function abrir(fn){
  else{corpo='<div class="mx-svg">'+svg(d)+"</div>";
   if(d.itf.length)corpo+='<div class="mx-itf-w"><h4 class="mx-h">Interfaces a Pactuar</h4><table class="mx-itf"><thead><tr><th>De quem</th><th>O quê</th><th>Até quando</th><th>Aviso de atraso</th></tr></thead><tbody>'+
    d.itf.map(function(l){return "<tr>"+l.map(function(c){return "<td>"+esc(c||"")+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table></div>";
+  if(d.fora)corpo+='<p class="mx-fora"><b>Fora da matriz:</b> '+esc(d.fora)+'</p>';
   corpo+='<p class="mx-nota">Desenhada a partir do que foi registrado nas fichas. Leitura: do sul, no sentido horário; os cantos ligam as seções vizinhas.</p>'}
  ov.innerHTML='<div class="mx-box" style="--mx:'+d.tom+'"><div class="mx-topo"><div><p class="mx-k">MATRIZ X</p><h3>'+esc(d.titulo)+'</h3><p class="mx-sub">'+esc(d.sub)+'</p></div><div class="mx-bts">'+
   (d.vazio?"":'<button type="button" class="btn" data-mx-pdf>Salvar em PDF</button>')+'<button type="button" class="btn btn--sec" data-mx-fechar>Fechar</button></div></div>'+corpo+"</div>";

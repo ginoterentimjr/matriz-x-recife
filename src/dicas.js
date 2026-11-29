@@ -8,7 +8,7 @@ function linhas(k,n,c){var o=[];for(var r=0;r<n;r++){var l=[];for(var j=0;j<c;j+
 var LP1="1 · Primeira escolha em imagem, 15% do mercado",LP2="2 · Todo laudo em até 24 horas",LP3="3 · Dobrar a receita com empresas";
 var OBJ={
  "Reduzir o tempo médio do laudo de imagem":{p:"52 horas",ch:["36 horas"],c29:["24 horas"],lp:[LP2],ini:["P2"],conselho:1},
- "Ampliar a participação de mercado":{p:"9% do mercado",ch:["10% do mercado","10,5% do mercado","11% do mercado"],c29:["15% do mercado"],lp:[LP1],ini:["P3","P4"]},
+ "Ampliar a participação de mercado":{p:"9% do mercado",ch:["10% do mercado","11% do mercado"],c29:["15% do mercado"],lp:[LP1],ini:["P3","P4"]},
  "Abrir uma unidade nova":{p:"14 unidades",ch:["15 unidades"],c29:[],lp:[LP1],ini:["P3","P4"]},
  "Ampliar o agendamento on-line":{p:"12% on-line",ch:["30% on-line","40% on-line","50% on-line"],c29:[],lp:[LP1],ini:["P1"]},
  "Reduzir as reclamações sobre agendamento":{p:"38% das reclamações",ch:["20% das reclamações"],c29:[],lp:[LP1],ini:["P1"]},
@@ -27,7 +27,7 @@ var DEP={"Integração do sistema de imagens, para o P2":{de:"Paula Menezes",ate
  "Equipe contratada e treinada, para o P3":{de:"Helena Barros",ate:"60 dias antes da abertura",p:"P3"}};
 function cod(x){return (x||"").split(" ")[0]}
 function pessoa(x){return (x||"").split(",")[0]}
-function iniciativas(){return linhas("e1.a7.t",6,4).map(function(l){return cod(l.c[0])}).filter(Boolean)}
+function iniciativas(){return linhas("e1.a7.t",6,5).map(function(l){return cod(l.c[0])}).filter(Boolean)}
 
 var R={
 "e1.a6.t":function(){var d=[],ls=linhas("e1.a6.t",4,6),vistos={};
@@ -48,7 +48,7 @@ var R={
  var temConselho=ls.filter(function(l){return OBJ[l.c[0]]&&OBJ[l.c[0]].conselho}).length;
  if(temConselho<2)d.push("O caso traz duas metas de 2027 já definidas pelo conselho. As duas estão entre os objetivos do grupo?");
  return d},
-"e1.a7.t":function(){var d=[],ls=linhas("e1.a7.t",6,4),vistos={},realiza={};
+"e1.a7.t":function(){var d=[],ls=linhas("e1.a7.t",6,5),vistos={},realiza={};
  if(!ls.length)return null;
  var objs1=linhas("e1.a6.t",4,6).map(function(l){return l.c[0]}).filter(Boolean);
  ls.forEach(function(l){var c=cod(l.c[0]),ob=l.c[1],t="Iniciativa "+l.n+": ";
@@ -59,11 +59,12 @@ var R={
   else{realiza[ob]=1;
    if(objs1.length&&objs1.indexOf(ob)<0)d.push(t+"esse objetivo do ano não está entre os objetivos do primeiro momento.");
    else if(OBJ[ob]&&OBJ[ob].ini.indexOf(c)<0)d.push(t+"esse projeto realiza mesmo esse objetivo do ano? Releiam a descrição dos projetos na página 2 do caso.");}
+  if(l.c[2]){realiza[l.c[2]]=1;if(l.c[2]===ob)d.push(t+"o objetivo em que ela também contribui é o mesmo que ela realiza.");}
   if(c==="P7"||c==="P9")return;
-  if(!l.c[2])d.push(t+"falta o indicador. Como saber, mês a mês, que ela está funcionando?");
-  else if(IND[c]&&IND[c].indexOf(l.c[2])<0)d.push(t+"esse indicador mostra, mês a mês, se essa iniciativa está funcionando? Releiam os Indicadores possíveis na página 2 do caso.");
-  if(l.c[2]&&!l.c[3])d.push(t+"o indicador mede esforço ou resultado?");
-  else if(l.c[2]&&((l.c[2]==="Unidades em operação")!==(l.c[3]==="Esforço")))d.push(t+"esse indicador conta o que a equipe fez ou informa o que mudou para a Rede Arvena? A apostila, na página 5, separa os dois.");
+  if(!l.c[3])d.push(t+"falta o indicador. Como saber, mês a mês, que ela está funcionando?");
+  else if(IND[c]&&IND[c].indexOf(l.c[3])<0)d.push(t+"esse indicador mostra, mês a mês, se essa iniciativa está funcionando? Releiam os Indicadores possíveis na página 2 do caso.");
+  if(l.c[3]&&!l.c[4])d.push(t+"o indicador mede esforço ou resultado?");
+  else if(l.c[3]&&((l.c[3]==="Unidades em operação")!==(l.c[4]==="Esforço")))d.push(t+"esse indicador conta o que a equipe fez ou informa o que mudou para a Rede Arvena? A apostila, na página 5, separa os dois.");
  });
  objs1.forEach(function(o){if(!realiza[o])d.push("O objetivo do ano “"+o+"” ainda não tem nenhuma iniciativa que o realize. Coluna vazia no canto noroeste: qual projeto do caso o realiza?")});
  return d},

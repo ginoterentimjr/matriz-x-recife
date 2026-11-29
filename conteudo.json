@@ -249,7 +249,6 @@
             "36 horas",
             "24 horas",
             "10% do mercado",
-            "10,5% do mercado",
             "11% do mercado",
             "15% do mercado",
             "15 unidades",
@@ -302,7 +301,7 @@
        "pontos": [
         "Laudo de imagem de 52 para 36 horas até dezembro de 2027.",
         "Contratos corporativos de 41 para 55 em 2027.",
-        "Unidade de Caruaru aberta em 2027, perto de 10,5% do mercado.",
+        "Uma unidade nova aberta em 2027 (na resposta possível, Caruaru, que abre o Agreste), com cerca de 11% do mercado.",
         "Agendamento on-line de 12% para um número definido pelo grupo (por exemplo, 40%).",
         "Conferir: partida, chegada e prazo em cada linha; ao menos um círculo cheio."
        ]
@@ -373,6 +372,19 @@
            "largo": true
           },
           {
+           "t": "Também contribui para (círculo vazado, opcional)",
+           "opcoes": [
+            "Reduzir o tempo médio do laudo de imagem",
+            "Ampliar a participação de mercado",
+            "Abrir uma unidade nova",
+            "Ampliar o agendamento on-line",
+            "Reduzir as reclamações sobre agendamento",
+            "Ampliar os contratos corporativos",
+            "Reduzir a taxa de recoleta de amostras"
+           ],
+           "largo": true
+          },
+          {
            "t": "Indicador",
            "opcoes": [
             "Tempo médio do laudo de imagem (horas)",
@@ -395,6 +407,12 @@
          ],
          "fichas": true,
          "linha": "Iniciativa"
+        },
+        {
+         "k": "e1.a7.fora",
+         "rotulo": "Os Projetos que Ficaram de Fora",
+         "dica": "Cada um com o motivo em três palavras, como na margem da matriz.",
+         "linhas": 3
         }
        ],
        "slide": 32,
@@ -459,7 +477,7 @@
            "largo": true
           },
           {
-           "t": "Quem responde (círculo cheio)",
+           "t": "Quem responde (círculo cheio, o A do RACI)",
            "opcoes": [
             "Helena Barros, Operações",
             "Rodrigo Siqueira, Comercial",
@@ -479,6 +497,14 @@
             "Marcos Lira, Expansão",
             "Júlia Amaral, Qualidade",
             "Ninguém"
+           ]
+          },
+          {
+           "t": "No RACI, quem apoia (opcional)",
+           "opcoes": [
+            "R · executa",
+            "C · é consultado",
+            "I · é informado"
            ]
           }
          ],
@@ -538,7 +564,7 @@
          "linha": "Interface"
         }
        ],
-       "slide": 37,
+       "slide": 38,
        "exemplo": "<p>“Telerradiologia”: círculo cheio em André Falcão, vazado em Paula Menezes. Interface: Tecnologia, integração do sistema de imagens, até abril de 2027, aviso na reunião semanal.</p>",
        "pontos": [
         "Um responsável por iniciativa: telerradiologia com André Falcão.",
@@ -681,7 +707,7 @@
          "linhas": 2
         }
        ],
-       "slide": 47,
+       "slide": 48,
        "exemplo": "<p>contexto, “o meu 2027”; longo prazo, “ser referência em gestão de portfólio até 2029”; no ano, “certificação PfMP até junho de 2027”.</p>",
        "pontos": [
         "Qualquer contexto serve: o projeto, o time, a organização ou o próprio 2027, pessoal ou impessoal.",
@@ -732,7 +758,7 @@
          "linhas": 2
         }
        ],
-       "slide": 48,
+       "slide": 49,
        "exemplo": "<p>“Peço quinze minutos à minha diretora para mostrar os três projetos que não encontrei em objetivo nenhum.”</p>"
       }
      ]
@@ -801,7 +827,7 @@
          ]
         }
        ],
-       "slide": 49
+       "slide": 50
       }
      ]
     }

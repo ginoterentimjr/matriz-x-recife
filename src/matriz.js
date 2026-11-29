@@ -24,17 +24,17 @@ var LPK=["1 · Primeira escolha em imagem, 15% do mercado","2 · Todo laudo em a
 var LPG=["Ser a primeira escolha em imagem no Nordeste, com 15% do mercado, até 2029",
  "Entregar todo laudo de imagem em até 24 horas, até 2029","Dobrar a receita com empresas clientes até 2029"];
 function grupo(){
- var d={titulo:"A Matriz X do grupo",sub:"Rede Arvena de Diagnósticos, caso fictício",tom:"#2F6B6F",lp:LPG.slice(),an:[],sw:[],ini:[],nw:[],ind:[],ne:[],resp:[],rg:{},itf:[]},chaves=[];
+ var d={titulo:"A Matriz X do grupo",sub:"Rede Arvena de Diagnósticos, caso fictício",tom:"#2F6B6F",lp:LPG.slice(),an:[],sw:[],ini:[],nw:[],nw2:[],rgl:{},fora:v("e1.a7.fora"),ind:[],ne:[],resp:[],rg:{},itf:[]},chaves=[];
  for(var r=0;r<4;r++){var b="e1.a6.t."+r+".",o=v(b+0);if(!o)continue;
   d.an.push(o+fim(v(b+1),v(b+2),v(b+3),1));chaves.push(o);
   var li=LPK.indexOf(v(b+4)),lg=v(b+5);d.sw.push(li>=0&&lg!=="Sem ligação"?{l:li,m:lg.indexOf("vazado")>=0?"v":"c"}:null)}
  for(r=0;r<6;r++){b="e1.a7.t."+r+".";var p=v(b+0);if(!p)continue;
-  d.ini.push(p);d.nw.push(chaves.indexOf(v(b+1)));
-  var ind=v(b+2);if(ind){var rot=ind+(v(b+3)==="Esforço"?" · esforço":""),di=d.ind.indexOf(rot);if(di<0){d.ind.push(rot);di=d.ind.length-1}d.ne.push(di)}else d.ne.push(-1)}
+  d.ini.push(p);d.nw.push(chaves.indexOf(v(b+1)));d.nw2.push(chaves.indexOf(v(b+2)));
+  var ind=v(b+3);if(ind){var rot=ind+(v(b+4)==="Esforço"?" · esforço":""),di=d.ind.indexOf(rot);if(di<0){d.ind.push(rot);di=d.ind.length-1}d.ne.push(di)}else d.ne.push(-1)}
  for(r=0;r<6;r++){b="e1.a8.rt."+r+".";var pr=v(b+0).split(" ")[0];if(!pr)continue;
   var ri=-1;d.ini.forEach(function(x,i){if(x.split(" ")[0]===pr)ri=i});if(ri<0)continue;
   [[v(b+1),"c"],[v(b+2),"v"]].forEach(function(z){if(!z[0]||z[0]==="Ninguém")return;var n=z[0].split(",")[0],pi=d.resp.indexOf(n);
-   if(pi<0){d.resp.push(n);pi=d.resp.length-1}if(d.rg[ri+"_"+pi]!=="c")d.rg[ri+"_"+pi]=z[1]})}
+   if(pi<0){d.resp.push(n);pi=d.resp.length-1}if(d.rg[ri+"_"+pi]!=="c"){d.rg[ri+"_"+pi]=z[1];var le=v(b+3).charAt(0);if(z[1]==="v"&&le)d.rgl[ri+"_"+pi]=le}})}
  for(r=0;r<4;r++){b="e1.a8.t."+r+".";var l=[v(b+0),v(b+1),v(b+2),v(b+3)];if(l.join(""))d.itf.push(l)}
  d.vazio=!d.an.length&&!d.ini.length;return d}
 function minha(){
@@ -85,9 +85,9 @@ function svg(d){
  if(nR)txt(xR+nR*cw/2,yC+S+18,"RESPONSÁVEIS",10.5,"#6E655C",700,"middle");
  // cantos
  for(r=0;r<nI;r++){y=yC-(r+1)*rh;
-  for(a=0;a<nA;a++){x=cx-(a+1)*cw;rect(x,y,cw,rh,"#FBF8F3");if(d.nw[r]===a)marca(x+cw/2,y+rh/2,"c")}
+  for(a=0;a<nA;a++){x=cx-(a+1)*cw;rect(x,y,cw,rh,"#FBF8F3");if(d.nw[r]===a)marca(x+cw/2,y+rh/2,"c");else if(d.nw2&&d.nw2[r]===a)marca(x+cw/2,y+rh/2,"v")}
   for(j=0;j<nD;j++){x=xE+j*cw;rect(x,y,cw,rh,"#FBF8F3");if(d.ne[r]===j)marca(x+cw/2,y+rh/2,"c")}
-  for(p=0;p<nR;p++){x=xR+p*cw;rect(x,y,cw,rh,"#FBF8F3");marca(x+cw/2,y+rh/2,d.rg[r+"_"+p])}}
+  for(p=0;p<nR;p++){x=xR+p*cw;rect(x,y,cw,rh,"#FBF8F3");var lt=d.rgl&&d.rgl[r+"_"+p];if(lt){o.push('<circle cx="'+(x+cw/2)+'" cy="'+(y+rh/2)+'" r="11.5" fill="#fff" stroke="'+INK+'" stroke-width="1.8"/>');txt(x+cw/2,y+rh/2+4.5,lt,12.5,INK,700,"middle")}else marca(x+cw/2,y+rh/2,d.rg[r+"_"+p])}}
  for(l=0;l<nL;l++){y=yC+S+l*rh;for(a=0;a<nA;a++){x=cx-(a+1)*cw;rect(x,y,cw,rh,"#FBF8F3");var s=d.sw[a];if(s&&s.l===l)marca(x+cw/2,y+rh/2,s.m)}}
  // legenda
  var yl=yC+S+nL*rh+30;
@@ -105,6 +105,7 @@ function abrir(fn){
  else{corpo='<div class="mx-svg">'+svg(d)+"</div>";
   if(d.itf.length)corpo+='<div class="mx-itf-w"><h4 class="mx-h">Interfaces a Pactuar</h4><table class="mx-itf"><thead><tr><th>De quem</th><th>O quê</th><th>Até quando</th><th>Aviso de atraso</th></tr></thead><tbody>'+
    d.itf.map(function(l){return "<tr>"+l.map(function(c){return "<td>"+esc(c||"")+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table></div>";
+  if(d.fora)corpo+='<p class="mx-fora"><b>Fora da matriz:</b> '+esc(d.fora)+'</p>';
   corpo+='<p class="mx-nota">Desenhada a partir do que foi registrado nas fichas. Leitura: do sul, no sentido horário; os cantos ligam as seções vizinhas.</p>'}
  ov.innerHTML='<div class="mx-box" style="--mx:'+d.tom+'"><div class="mx-topo"><div><p class="mx-k">MATRIZ X</p><h3>'+esc(d.titulo)+'</h3><p class="mx-sub">'+esc(d.sub)+'</p></div><div class="mx-bts">'+
   (d.vazio?"":'<button type="button" class="btn" data-mx-pdf>Salvar em PDF</button>')+'<button type="button" class="btn btn--sec" data-mx-fechar>Fechar</button></div></div>'+corpo+"</div>";
